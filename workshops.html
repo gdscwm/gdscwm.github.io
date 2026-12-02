@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshops | GDSC @ William &amp; Mary</title>
+
+    <link href="./src/output.css" rel="stylesheet">
+    <!-- Match the Tailwind browser setup used by index.html. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    <link rel="icon" href="./assets/google-ampersand-transparent.png">
+
+    <style>
+        body {
+            font-family: "Google Sans", sans-serif;
+            background-image: url("./assets/other-grid.svg");
+            background-color: white;
+        }
+
+        .workshop-card {
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgb(0 0 0 / 0.07);
+        }
+
+        .past-workshop[open] .workshop-chevron {
+            transform: rotate(180deg);
+        }
+
+        .workshop-chevron {
+            transition: transform 180ms ease;
+        }
+
+        summary {
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-gray-900">
+    <div id="navbar"></div>
+
+    <script>
+        fetch("components/nav.html")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load the navigation.");
+                }
+                return response.text();
+            })
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            })
+            .catch(error => console.error(error));
+    </script>
+
+    <main>
+        <!-- Page introduction -->
+        <section class="px-6 pt-12 pb-16 lg:px-8">
+            <div class="mx-auto max-w-6xl">
+                <div class="max-w-3xl">
+                    <p class="mb-4 text-lg font-medium uppercase tracking-[0.18em] text-[#4285F4]">
+                        Learn · Build · Connect
+                    </p>
+                    <h1 class="text-5xl font-medium leading-tight tracking-tight md:text-7xl">
+                        Workshops
+                    </h1>
+                    <p class="mt-6 max-w-2xl text-base leading-8 text-gray-600 md:text-lg">
+                        We host workshops to help students explore new technologies, build practical
+                        skills, and learn alongside one another. Whether you're trying something for
+                        the first time or looking to deepen your knowledge, there's always something
+                        new to discover.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming workshops -->
+        <section class="px-6 pb-20 lg:px-8" aria-labelledby="upcoming-heading">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <h2 id="upcoming-heading" class="text-3xl font-medium tracking-tight md:text-4xl">
+                            Upcoming Workshops
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Duplicate an upcoming-workshop article to add another event. -->
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <article class="workshop-card rounded-2xl border border-gray-100 bg-white p-6 md:p-8">
+                        <div class="mb-6 flex items-center justify-between gap-3">
+                            <span class="rounded-full bg-[#E8F5EC] px-3 py-1 text-xs font-medium text-[#238442]">
+                                Upcoming
+                            </span>
+                            <span class="text-xs font-medium uppercase tracking-wider text-gray-400">
+                                Workshop 01
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-medium">Your Upcoming Workshop</h3>
+                        <p class="mt-3 text-sm leading-7 text-gray-600">
+                            Add a short description of the workshop, what participants will make or
+                            learn, and who might be interested in attending.
+                        </p>
+                        <dl class="mt-6 space-y-3 border-t border-gray-100 pt-5 text-sm">
+                            <div class="flex gap-3">
+                                <dt class="w-20 shrink-0 text-gray-400">Date</dt>
+                                <dd class="text-gray-700">Date and time coming soon</dd>
+                            </div>
+                            <div class="flex gap-3">
+                                <dt class="w-20 shrink-0 text-gray-400">Location</dt>
+                                <dd class="text-gray-700">Location coming soon</dd>
+                            </div>
+                        </dl>
+                        <a href="#" class="mt-7 inline-flex items-center gap-2 rounded-full bg-[#34A853] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#278c45]">
+                            Registration details
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </article>
+
+                    <!-- Optional second upcoming workshop. Remove this article if there is only one. -->
+                    <article class="workshop-card rounded-2xl border border-gray-100 bg-white p-6 md:p-8">
+                        <div class="mb-6 flex items-center justify-between gap-3">
+                            <span class="rounded-full bg-[#E8F5EC] px-3 py-1 text-xs font-medium text-[#238442]">
+                                Upcoming
+                            </span>
+                            <span class="text-xs font-medium uppercase tracking-wider text-gray-400">
+                                Workshop 02
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-medium">Another Upcoming Workshop</h3>
+                        <p class="mt-3 text-sm leading-7 text-gray-600">
+                            Use this card for a second event when one is scheduled. If there is only
+                            one upcoming workshop, you can delete this entire article.
+                        </p>
+                        <dl class="mt-6 space-y-3 border-t border-gray-100 pt-5 text-sm">
+                            <div class="flex gap-3">
+                                <dt class="w-20 shrink-0 text-gray-400">Date</dt>
+                                <dd class="text-gray-700">Date and time coming soon</dd>
+                            </div>
+                            <div class="flex gap-3">
+                                <dt class="w-20 shrink-0 text-gray-400">Location</dt>
+                                <dd class="text-gray-700">Location coming soon</dd>
+                            </div>
+                        </dl>
+                        <a href="#" class="mt-7 inline-flex items-center gap-2 rounded-full bg-[#34A853] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#278c45]">
+                            Registration details
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Past workshops -->
+        <section class="border-t border-gray-100 bg-white/70 px-6 py-20 lg:px-8" aria-labelledby="past-heading">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-12">
+                    <h2 id="past-heading" class="text-3xl font-medium tracking-tight md:text-4xl">
+                        Past Workshops
+                    </h2>
+                </div>
+
+                <!-- Add a new semester/year group when needed. Keep groups in reverse chronological order. -->
+                <div class="space-y-12">
+                    <section aria-labelledby="fall-2026-heading">
+                        <div class="mb-5 flex items-center gap-4">
+                            <h3 id="fall-2026-heading" class="text-xl font-medium">Fall 2026</h3>
+                            <div class="h-px flex-1 bg-gray-100"></div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <details class="past-workshop group rounded-xl border border-gray-100 bg-white">
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 md:px-6">
+                                    <div>
+                                        <h4 class="font-medium">Introduction to Python</h4>
+                                        <p class="mt-1 text-sm text-gray-500">October 15, 2026 · Location</p>
+                                    </div>
+                                    <span class="workshop-chevron flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600" aria-hidden="true">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="m6 9 6 6 6-6"></path>
+                                        </svg>
+                                    </span>
+                                </summary>
+                                <div class="border-t border-gray-100 px-5 py-5 md:px-6">
+                                    <p class="max-w-3xl text-sm leading-7 text-gray-600">
+                                        Add a brief recap of this workshop, including the topics covered,
+                                        activities participants completed, and skills they practiced.
+                                    </p>
+                                </div>
+                            </details>
+
+                            <details class="past-workshop group rounded-xl border border-gray-100 bg-white">
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 md:px-6">
+                                    <div>
+                                        <h4 class="font-medium">Building Your First Website</h4>
+                                        <p class="mt-1 text-sm text-gray-500">September 20, 2026 · Location</p>
+                                    </div>
+                                    <span class="workshop-chevron flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600" aria-hidden="true">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="m6 9 6 6 6-6"></path>
+                                        </svg>
+                                    </span>
+                                </summary>
+                                <div class="border-t border-gray-100 px-5 py-5 md:px-6">
+                                    <p class="max-w-3xl text-sm leading-7 text-gray-600">
+                                        Add a short description of the session and what attendees learned
+                                        while creating their first website.
+                                    </p>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+
+                    <section aria-labelledby="spring-2026-heading">
+                        <div class="mb-5 flex items-center gap-4">
+                            <h3 id="spring-2026-heading" class="text-xl font-medium">Spring 2026</h3>
+                            <div class="h-px flex-1 bg-gray-100"></div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <details class="past-workshop group rounded-xl border border-gray-100 bg-white">
+                                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 md:px-6">
+                                    <div>
+                                        <h4 class="font-medium">Introduction to Machine Learning</h4>
+                                        <p class="mt-1 text-sm text-gray-500">March 12, 2026 · Location</p>
+                                    </div>
+                                    <span class="workshop-chevron flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600" aria-hidden="true">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="m6 9 6 6 6-6"></path>
+                                        </svg>
+                                    </span>
+                                </summary>
+                                <div class="border-t border-gray-100 px-5 py-5 md:px-6">
+                                    <p class="max-w-3xl text-sm leading-7 text-gray-600">
+                                        Add a brief overview of the workshop, the machine learning
+                                        concepts introduced, and any hands-on exercises.
+                                    </p>
+                                </div>
+                            </details>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
